@@ -6,6 +6,27 @@ The player clicks a moving target during a 30-second round to earn points.
 This project is at the initial setup stage. The current version does not
 contain gameplay code yet.
 
+## Development setup
+
+The project was checked with Python 3.14.7. In PowerShell, go to the
+project folder and create the virtual environment once:
+
+```powershell
+py --version
+py -m venv .venv
+```
+
+Activate it when you work on the project, and leave it when you are done:
+
+```powershell
+.\.venv\Scripts\Activate.ps1
+# Work on the project with the environment active.
+deactivate
+```
+
+The virtual environment keeps project tools separate from other Python
+projects. It is stored in `.venv`, which Git ignores.
+
 ## Roadmap
 
 1. Create the game window.
