@@ -1,0 +1,17 @@
+# Python cache files
+__pycache__/
+*.py[cod]
+
+# Virtual environments
+.venv/
+venv/
+
+# Local databases and temporary development data
+*.db
+*.sqlite
+*.sqlite3
+/test_data/
+
+# Packaging output
+/build/
+/dist/
