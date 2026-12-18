@@ -27,6 +27,21 @@ deactivate
 The virtual environment keeps project tools separate from other Python
 projects. It is stored in `.venv`, which Git ignores.
 
+## Python requirements
+
+The current project needs Python with Tkinter and `sqlite3`. Both are
+available in the checked Python 3.14.7 environment:
+
+- Tkinter: Tk 9.0
+- `sqlite3`: SQLite 3.50.4
+
+These modules are included with Python, so no additional Python packages
+are currently required. Check them from the project folder with:
+
+```powershell
+.\.venv\Scripts\python.exe -c "import sqlite3, tkinter; print('Tk:', tkinter.TkVersion); print('SQLite:', sqlite3.sqlite_version)"
+```
+
 ## Roadmap
 
 1. Create the game window.
