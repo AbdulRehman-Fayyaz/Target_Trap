@@ -42,6 +42,16 @@ are currently required. Check them from the project folder with:
 .\.venv\Scripts\python.exe -c "import sqlite3, tkinter; print('Tk:', tkinter.TkVersion); print('SQLite:', sqlite3.sqlite_version)"
 ```
 
+## Run the welcome script
+
+From the project folder, run:
+
+```powershell
+.\.venv\Scripts\python.exe main.py
+```
+
+The script currently prints a welcome message in the PowerShell window.
+
 ## Roadmap
 
 1. Create the game window.
