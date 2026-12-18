@@ -51,6 +51,9 @@ From the project folder, run:
 ```
 
 The script currently prints a welcome message in the PowerShell window.
+The message is inside a function named `main`. A function groups instructions
+under a name so they can be called together. `main()` calls that function;
+the parentheses are where arguments could go, but this function needs none.
 
 ## Roadmap
 
