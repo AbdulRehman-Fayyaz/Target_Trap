@@ -1,5 +1,9 @@
+import tkinter as tk
+
+
 def main():
-    print("Welcome to Target Trap!")
+    window = tk.Tk()
+    window.mainloop()
 
 
 if __name__ == "__main__":

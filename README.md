@@ -3,8 +3,8 @@
 Target Trap is a simple Windows game built with Python and Tkinter.
 The player clicks a moving target during a 30-second round to earn points.
 
-This project is at the initial setup stage. The current version does not
-contain gameplay code yet.
+The project currently opens a basic window. It does not contain gameplay code
+yet.
 
 ## Development setup
 
@@ -42,7 +42,7 @@ are currently required. Check them from the project folder with:
 .\.venv\Scripts\python.exe -c "import sqlite3, tkinter; print('Tk:', tkinter.TkVersion); print('SQLite:', sqlite3.sqlite_version)"
 ```
 
-## Run the welcome script
+## Run the application
 
 From the project folder, run:
 
@@ -50,13 +50,10 @@ From the project folder, run:
 .\.venv\Scripts\python.exe main.py
 ```
 
-The script currently prints a welcome message in the PowerShell window.
-The message is inside a function named `main`. A function groups instructions
-under a name so they can be called together. `main()` calls that function;
-the parentheses are where arguments could go, but this function needs none.
+The script opens an empty Tkinter window. `tk.Tk()` creates the window, and
+`window.mainloop()` keeps it open and handles events such as closing it.
 The `if __name__ == "__main__":` guard calls `main()` only when this file is
-run directly. If another Python file imports it, the welcome message is not
-printed automatically.
+run directly, not when another Python file imports it.
 
 ## Git workflow
 
