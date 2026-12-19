@@ -58,6 +58,17 @@ The `if __name__ == "__main__":` guard calls `main()` only when this file is
 run directly. If another Python file imports it, the welcome message is not
 printed automatically.
 
+## Git workflow
+
+Git records snapshots of your project's changes. For each meaningful change,
+check `git status`, stage the intended files with `git add`, and review the
+staged changes with `git diff --cached`. Then use `git commit` to save a
+snapshot locally. If you choose to share it, use `git push` to send it to the
+configured remote repository.
+
+Do not commit passwords, tokens, virtual environments, local databases, caches,
+or generated build output.
+
 ## Roadmap
 
 1. Create the game window.
