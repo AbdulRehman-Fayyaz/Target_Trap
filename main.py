@@ -10,6 +10,12 @@ def main():
     heading = tk.Label(window, text="Target Trap", font=("Segoe UI", 24, "bold"))
     heading.pack(pady=20)
 
+    instructions = tk.Label(
+        window,
+        text="Click the target to score points during the 30-second round.",
+    )
+    instructions.pack(pady=10)
+
     window.mainloop()
 
 
