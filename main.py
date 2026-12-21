@@ -16,6 +16,9 @@ def main():
     )
     instructions.pack(pady=10)
 
+    score_label = tk.Label(window, text="Score: 0")
+    score_label.pack(pady=10)
+
     window.mainloop()
 
 
