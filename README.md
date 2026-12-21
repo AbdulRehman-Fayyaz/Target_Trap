@@ -54,8 +54,9 @@ The script opens an empty Tkinter window. `tk.Tk()` creates the window,
 `window.title("Target Trap")` sets its title, `window.geometry("640x480")` sets
 its initial size, `window.minsize(480, 360)` sets its minimum size, and
 `tk.Label(...)` adds visible text, `heading.pack(pady=20)` places it in the
-window with 20 pixels of padding above and below, and `window.mainloop()` keeps
-it open and handles events such as closing it.
+window with 20 pixels of padding above and below. The instructions label gives
+a short description of the planned 30-second game. `window.mainloop()` keeps
+the window open and handles events such as closing it.
 The `if __name__ == "__main__":` guard calls `main()` only when this file is
 run directly, not when another Python file imports it.
 
