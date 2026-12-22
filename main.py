@@ -19,6 +19,9 @@ def main():
     score_label = tk.Label(window, text="Score: 0")
     score_label.pack(pady=10)
 
+    timer_label = tk.Label(window, text="Time: 30 seconds")
+    timer_label.pack(pady=10)
+
     window.mainloop()
 
 
