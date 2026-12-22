@@ -22,6 +22,26 @@ def main():
     timer_label = tk.Label(window, text="Time: 30 seconds")
     timer_label.pack(pady=10)
 
+    play_area = tk.Canvas(
+        window,
+        width=560,
+        height=280,
+        bg="white",
+        highlightthickness=1,
+        highlightbackground="gray",
+    )
+    play_area.pack(pady=10)
+
+    target = play_area.create_oval(
+        255,
+        115,
+        305,
+        165,
+        fill="red",
+        outline="darkred",
+        width=3,
+    )
+
     window.mainloop()
 
 
