@@ -14,13 +14,16 @@ def main():
         window,
         text="Click the target to score points during the 30-second round.",
     )
-    instructions.pack(pady=10)
+    instructions.pack(pady=(5, 10))
 
-    score_label = tk.Label(window, text="Score: 0")
-    score_label.pack(pady=10)
+    status_row = tk.Frame(window)
+    status_row.pack(pady=5)
 
-    timer_label = tk.Label(window, text="Time: 30 seconds")
-    timer_label.pack(pady=10)
+    score_label = tk.Label(status_row, text="Score: 0", font=("Segoe UI", 12))
+    score_label.pack(side="left", padx=20)
+
+    timer_label = tk.Label(status_row, text="Time: 30 seconds", font=("Segoe UI", 12))
+    timer_label.pack(side="left", padx=20)
 
     play_area = tk.Canvas(
         window,
