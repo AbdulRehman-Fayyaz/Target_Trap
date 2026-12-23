@@ -61,8 +61,10 @@ label displays `Score: 0`, and the timer label displays `Time: 30 seconds`
 without counting down yet. `tk.Canvas(...)` creates a visible play area for
 future target drawing. `create_oval(255, 115, 305, 165, ...)` draws a red oval
 target using two opposite corner coordinates: the top-left is `(255, 115)` and
-the bottom-right is `(305, 165)`. `window.mainloop()` keeps the window open
-and handles events such as closing it.
+the bottom-right is `(305, 165)`. The target uses `tag_bind` to detect a left
+mouse click and call `confirm_target_click`, which changes the instructions
+text to `Target clicked!`. This confirmation does not change the score yet.
+`window.mainloop()` keeps the window open and handles events such as closing it.
 The `if __name__ == "__main__":` guard calls `main()` only when this file is
 run directly, not when another Python file imports it.
 
