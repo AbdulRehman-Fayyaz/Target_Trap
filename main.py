@@ -45,6 +45,11 @@ def main():
         width=3,
     )
 
+    def confirm_target_click(event):
+        instructions.config(text="Target clicked!")
+
+    play_area.tag_bind(target, "<Button-1>", confirm_target_click)
+
     window.mainloop()
 
 
