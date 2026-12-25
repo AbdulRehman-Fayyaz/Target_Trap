@@ -19,6 +19,8 @@ def main():
     status_row = tk.Frame(window)
     status_row.pack(pady=5)
 
+    score = 0
+
     score_label = tk.Label(status_row, text="Score: 0", font=("Segoe UI", 12))
     score_label.pack(side="left", padx=20)
 
