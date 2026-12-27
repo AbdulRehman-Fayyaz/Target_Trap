@@ -1,3 +1,4 @@
+import random
 import tkinter as tk
 
 
@@ -61,7 +62,15 @@ def main():
         score = score + 1
         score_label.config(text=f"Score: {score}")
         instructions.config(text="Target clicked!")
-        play_area.coords(target, 455, 115, 505, 165)
+        target_x = random.randint(0, 510)
+        target_y = random.randint(0, 230)
+        play_area.coords(
+            target,
+            target_x,
+            target_y,
+            target_x + 50,
+            target_y + 50,
+        )
 
     play_area.tag_bind(target, "<Button-1>", confirm_target_click)
 
