@@ -61,6 +61,7 @@ def main():
         score = score + 1
         score_label.config(text=f"Score: {score}")
         instructions.config(text="Target clicked!")
+        play_area.coords(target, 455, 115, 505, 165)
 
     play_area.tag_bind(target, "<Button-1>", confirm_target_click)
 
