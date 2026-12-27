@@ -38,11 +38,13 @@ def main():
     )
     play_area.pack(pady=10)
 
+    target_size = 50
+
     target = play_area.create_oval(
         255,
         115,
-        305,
-        165,
+        255 + target_size,
+        115 + target_size,
         fill="red",
         outline="darkred",
         width=3,
@@ -62,14 +64,16 @@ def main():
         score = score + 1
         score_label.config(text=f"Score: {score}")
         instructions.config(text="Target clicked!")
-        target_x = random.randint(0, 510)
-        target_y = random.randint(0, 230)
+        max_target_x = 560 - target_size
+        max_target_y = 280 - target_size
+        target_x = random.randint(0, max_target_x)
+        target_y = random.randint(0, max_target_y)
         play_area.coords(
             target,
             target_x,
             target_y,
-            target_x + 50,
-            target_y + 50,
+            target_x + target_size,
+            target_y + target_size,
         )
 
     play_area.tag_bind(target, "<Button-1>", confirm_target_click)
