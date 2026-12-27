@@ -49,6 +49,15 @@ def main():
 
     def confirm_target_click(event):
         nonlocal score
+        clicked_items = play_area.find_overlapping(
+            event.x - 1,
+            event.y - 1,
+            event.x + 1,
+            event.y + 1,
+        )
+        if target not in clicked_items:
+            return
+
         score = score + 1
         score_label.config(text=f"Score: {score}")
         instructions.config(text="Target clicked!")
