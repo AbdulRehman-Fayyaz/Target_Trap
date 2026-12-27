@@ -65,7 +65,9 @@ the bottom-right is `(305, 165)`. The `score` variable starts at `0` and represe
 the current score in the program. The target uses `tag_bind` to detect a left
 mouse click and call `confirm_target_click`, which changes the instructions
 text to `Target clicked!`. A successful target click then adds exactly `1`
-to `score` and updates the score label.
+to `score` and updates the score label. The handler also checks overlapping
+canvas items at the click position, so a click elsewhere does not change the
+score.
 `window.mainloop()` keeps the window open and handles events such as closing it.
 The `if __name__ == "__main__":` guard calls `main()` only when this file is
 run directly, not when another Python file imports it.
