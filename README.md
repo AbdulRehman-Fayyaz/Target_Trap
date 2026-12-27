@@ -64,7 +64,8 @@ target using two opposite corner coordinates: the top-left is `(255, 115)` and
 the bottom-right is `(305, 165)`. The `score` variable starts at `0` and represents
 the current score in the program. The target uses `tag_bind` to detect a left
 mouse click and call `confirm_target_click`, which changes the instructions
-text to `Target clicked!`. This confirmation does not change the score yet.
+text to `Target clicked!`. A successful target click then adds exactly `1`
+to `score` and updates the score label.
 `window.mainloop()` keeps the window open and handles events such as closing it.
 The `if __name__ == "__main__":` guard calls `main()` only when this file is
 run directly, not when another Python file imports it.
