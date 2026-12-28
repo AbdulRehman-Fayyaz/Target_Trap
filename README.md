@@ -69,8 +69,9 @@ to `score` and updates the score label. The handler also checks overlapping
 canvas items at the click position, so a click elsewhere does not change the
 score. After a successful click, `random.randint()` selects a random top-left
 position and `coords` moves the 50-pixel target while keeping it inside the
-560×280 canvas. The target stays within the canvas because the maximum x
-coordinate is `560 - 50`, and the maximum y coordinate is `280 - 50`.
+560×280 canvas. The code reads the actual canvas size and clamps the target
+size and maximum coordinates. It uses `0` as a safe maximum if the available
+canvas dimension is smaller than the target.
 `window.mainloop()` keeps the window open and handles events such as closing it.
 The `if __name__ == "__main__":` guard calls `main()` only when this file is
 run directly, not when another Python file imports it.

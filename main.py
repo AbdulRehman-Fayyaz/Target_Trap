@@ -28,23 +28,30 @@ def main():
     timer_label = tk.Label(status_row, text="Time: 30 seconds", font=("Segoe UI", 12))
     timer_label.pack(side="left", padx=20)
 
+    play_area_width = 560
+    play_area_height = 280
+    target_size = 50
+
     play_area = tk.Canvas(
         window,
-        width=560,
-        height=280,
+        width=play_area_width,
+        height=play_area_height,
         bg="white",
         highlightthickness=1,
         highlightbackground="gray",
     )
     play_area.pack(pady=10)
 
-    target_size = 50
+    target_width = min(target_size, play_area_width)
+    target_height = min(target_size, play_area_height)
+    initial_target_x = max(0, (play_area_width - target_width) // 2)
+    initial_target_y = max(0, (play_area_height - target_height) // 2)
 
     target = play_area.create_oval(
-        255,
-        115,
-        255 + target_size,
-        115 + target_size,
+        initial_target_x,
+        initial_target_y,
+        initial_target_x + target_width,
+        initial_target_y + target_height,
         fill="red",
         outline="darkred",
         width=3,
@@ -64,16 +71,21 @@ def main():
         score = score + 1
         score_label.config(text=f"Score: {score}")
         instructions.config(text="Target clicked!")
-        max_target_x = 560 - target_size
-        max_target_y = 280 - target_size
+
+        current_width = max(0, play_area.winfo_width())
+        current_height = max(0, play_area.winfo_height())
+        target_width = min(target_size, current_width)
+        target_height = min(target_size, current_height)
+        max_target_x = max(0, current_width - target_width)
+        max_target_y = max(0, current_height - target_height)
         target_x = random.randint(0, max_target_x)
         target_y = random.randint(0, max_target_y)
         play_area.coords(
             target,
             target_x,
             target_y,
-            target_x + target_size,
-            target_y + target_size,
+            target_x + target_width,
+            target_y + target_height,
         )
 
     play_area.tag_bind(target, "<Button-1>", confirm_target_click)
