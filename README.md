@@ -76,6 +76,16 @@ canvas dimension is smaller than the target.
 The `if __name__ == "__main__":` guard calls `main()` only when this file is
 run directly, not when another Python file imports it.
 
+## Manual repeated-click check
+
+1. Start the application from the project folder.
+2. Confirm that the score begins at `0`.
+3. Click only the red target five times.
+4. Confirm that the score becomes `5` and the target moves after each click.
+5. Click a few white areas outside the target.
+6. Confirm that outside clicks do not increase the score or move the target.
+7. Close the window and run the application again.
+
 ## Git workflow
 
 Git records snapshots of your project's changes. For each meaningful change,
