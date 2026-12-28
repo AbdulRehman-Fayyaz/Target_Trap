@@ -86,6 +86,14 @@ run directly, not when another Python file imports it.
 6. Confirm that outside clicks do not increase the score or move the target.
 7. Close the window and run the application again.
 
+## Target click developer note
+
+When the player left-clicks the target canvas item, Tkinter calls
+`confirm_target_click`. The handler first finds canvas items near the click.
+If the target is not among them, it stops without changing anything. Otherwise,
+it increases `score`, updates `score_label`, confirms the click in the
+instructions, and moves the target to a random position that fits the canvas.
+
 ## Git workflow
 
 Git records snapshots of your project's changes. For each meaningful change,
