@@ -80,7 +80,10 @@ def main():
     )
 
     def confirm_target_click(event):
-        nonlocal score
+        nonlocal score, game_active
+        if not game_active:
+            return
+
         clicked_items = play_area.find_overlapping(
             event.x - 1,
             event.y - 1,

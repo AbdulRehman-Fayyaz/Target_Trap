@@ -106,6 +106,12 @@ It begins with `False` at startup and is changed to `True` when `Start Game`
 is pressed. The actual target-scoring guard and round ending will use this
 state in later steps.
 
+## Active-round scoring guard
+
+Target clicks now check `game_active` before overlap detection or scoring. When
+the value is `False`, the click is ignored. When `Start Game` sets it to
+`True`, target clicks can increase the score and move the target.
+
 ## Git workflow
 
 Git records snapshots of your project's changes. For each meaningful change,
