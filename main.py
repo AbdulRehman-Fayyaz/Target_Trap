@@ -24,7 +24,11 @@ def main():
     )
     status_label.pack(pady=(5, 10))
 
+    game_active = False
+
     def start_game():
+        nonlocal game_active
+        game_active = True
         status_label.config(text="Game started.")
 
     start_button = tk.Button(

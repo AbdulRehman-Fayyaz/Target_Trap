@@ -101,6 +101,11 @@ with `Ready. Press Start Game to begin.` and changes to `Game started.` when
 the button is pressed. The round is not timed or active yet; later steps will
 add game state and the 30-second countdown.
 
+The `game_active` variable explicitly represents whether a round is running.
+It begins with `False` at startup and is changed to `True` when `Start Game`
+is pressed. The actual target-scoring guard and round ending will use this
+state in later steps.
+
 ## Git workflow
 
 Git records snapshots of your project's changes. For each meaningful change,
