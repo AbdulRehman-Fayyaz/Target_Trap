@@ -17,6 +17,24 @@ def main():
     )
     instructions.pack(pady=(5, 10))
 
+    status_label = tk.Label(
+        window,
+        text="Ready. Press Start Game to begin.",
+        font=("Segoe UI", 11),
+    )
+    status_label.pack(pady=(5, 10))
+
+    def start_game():
+        status_label.config(text="Game started.")
+
+    start_button = tk.Button(
+        window,
+        text="Start Game",
+        command=start_game,
+        width=15,
+    )
+    start_button.pack(pady=5)
+
     status_row = tk.Frame(window)
     status_row.pack(pady=5)
 

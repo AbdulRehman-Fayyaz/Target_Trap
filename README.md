@@ -94,6 +94,13 @@ If the target is not among them, it stops without changing anything. Otherwise,
 it increases `score`, updates `score_label`, confirms the click in the
 instructions, and moves the target to a random position that fits the canvas.
 
+## Start Game button
+
+The window now includes a visible `Start Game` button. Its status label begins
+with `Ready. Press Start Game to begin.` and changes to `Game started.` when
+the button is pressed. The round is not timed or active yet; later steps will
+add game state and the 30-second countdown.
+
 ## Git workflow
 
 Git records snapshots of your project's changes. For each meaningful change,
