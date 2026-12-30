@@ -112,6 +112,12 @@ Target clicks now check `game_active` before overlap detection or scoring. When
 the value is `False`, the click is ignored. When `Start Game` sets it to
 `True`, target clicks can increase the score and move the target.
 
+## New-round score reset
+
+Pressing `Start Game` sets `score` back to `0` and updates the score label to
+`Score: 0`. This makes every new round begin with a clean score, while the
+timer and database features will be added in later steps.
+
 ## Git workflow
 
 Git records snapshots of your project's changes. For each meaningful change,

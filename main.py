@@ -25,9 +25,21 @@ def main():
     status_label.pack(pady=(5, 10))
 
     game_active = False
+    score = 0
+
+    status_row = tk.Frame(window)
+    status_row.pack(pady=5)
+
+    score_label = tk.Label(status_row, text="Score: 0", font=("Segoe UI", 12))
+    score_label.pack(side="left", padx=20)
+
+    timer_label = tk.Label(status_row, text="Time: 30 seconds", font=("Segoe UI", 12))
+    timer_label.pack(side="left", padx=20)
 
     def start_game():
-        nonlocal game_active
+        nonlocal game_active, score
+        score = 0
+        score_label.config(text="Score: 0")
         game_active = True
         status_label.config(text="Game started.")
 
@@ -38,17 +50,6 @@ def main():
         width=15,
     )
     start_button.pack(pady=5)
-
-    status_row = tk.Frame(window)
-    status_row.pack(pady=5)
-
-    score = 0
-
-    score_label = tk.Label(status_row, text="Score: 0", font=("Segoe UI", 12))
-    score_label.pack(side="left", padx=20)
-
-    timer_label = tk.Label(status_row, text="Time: 30 seconds", font=("Segoe UI", 12))
-    timer_label.pack(side="left", padx=20)
 
     play_area_width = 560
     play_area_height = 280
