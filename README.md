@@ -125,6 +125,19 @@ changing the status. If a round is already active, it returns without starting
 another round. The button may therefore be pressed, but it will not create
 a second active round or erase the current score.
 
+## Tkinter scheduling and elapsed time
+
+Tkinter uses an event loop that repeatedly handles button clicks, mouse clicks,
+label updates, and window events. A countdown should not use a long-running
+`time.sleep()` loop because that loop blocks the event loop and freezes the
+window. Instead, a future round will record a reliable start time and schedule
+short callback checks with `window.after(milliseconds, function)`.
+
+Tkinter’s `after` method is useful because it does not block the window; it
+asks the event loop to call a function again later. The game will compare
+elapsed time with the start time instead of subtracting one imagined second per
+callback, because callbacks can occasionally arrive late.
+
 ## Git workflow
 
 Git records snapshots of your project's changes. For each meaningful change,
