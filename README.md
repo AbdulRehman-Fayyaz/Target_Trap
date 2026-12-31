@@ -118,6 +118,13 @@ Pressing `Start Game` sets `score` back to `0` and updates the score label to
 `Score: 0`. This makes every new round begin with a clean score, while the
 timer and database features will be added in later steps.
 
+## Prevent restarting an active round
+
+The Start Game handler checks `game_active` before resetting the score or
+changing the status. If a round is already active, it returns without starting
+another round. The button may therefore be pressed, but it will not create
+a second active round or erase the current score.
+
 ## Git workflow
 
 Git records snapshots of your project's changes. For each meaningful change,

@@ -38,6 +38,9 @@ def main():
 
     def start_game():
         nonlocal game_active, score
+        if game_active:
+            return
+
         score = 0
         score_label.config(text="Score: 0")
         game_active = True
