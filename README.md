@@ -151,7 +151,14 @@ Starting a round now schedules `update_timer()` with `window.after(100, ...)`.
 The callback calculates elapsed time with the stored monotonic start time and
 updates the timer label to the remaining whole seconds. It schedules itself
 again until the displayed remaining time reaches zero. The callback does not
-freeze the window and is not used to end the round until the next step.
+freeze the window.
+
+## Round timeout
+
+When elapsed monotonic time reaches 30 seconds, `update_timer()` sets
+`game_active` to `False`, stops scheduling callbacks, shows `Time: 0 seconds`,
+and displays the final score in the status label. Target clicks are ignored
+after the deadline because scoring requires `game_active` to be `True`.
 
 ## Git workflow
 

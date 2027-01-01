@@ -39,6 +39,7 @@ def main():
     timer_label.pack(side="left", padx=20)
 
     def update_timer():
+        nonlocal game_active
         if not game_active:
             return
 
@@ -46,8 +47,13 @@ def main():
         remaining_seconds = max(0, 30 - int(elapsed_seconds))
         timer_label.config(text=f"Time: {remaining_seconds} seconds")
 
-        if remaining_seconds > 0:
-            window.after(100, update_timer)
+        if elapsed_seconds >= 30:
+            game_active = False
+            status_label.config(text=f"Round finished! Final score: {score}")
+            timer_label.config(text="Time: 0 seconds")
+            return
+
+        window.after(100, update_timer)
 
     def start_game():
         nonlocal game_active, score, round_start_time
