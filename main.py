@@ -38,6 +38,17 @@ def main():
     timer_label = tk.Label(status_row, text="Time: 30 seconds", font=("Segoe UI", 12))
     timer_label.pack(side="left", padx=20)
 
+    def update_timer():
+        if not game_active:
+            return
+
+        elapsed_seconds = time.monotonic() - round_start_time
+        remaining_seconds = max(0, 30 - int(elapsed_seconds))
+        timer_label.config(text=f"Time: {remaining_seconds} seconds")
+
+        if remaining_seconds > 0:
+            window.after(100, update_timer)
+
     def start_game():
         nonlocal game_active, score, round_start_time
         if game_active:
@@ -48,6 +59,7 @@ def main():
         round_start_time = time.monotonic()
         game_active = True
         status_label.config(text="Game started.")
+        update_timer()
 
     start_button = tk.Button(
         window,

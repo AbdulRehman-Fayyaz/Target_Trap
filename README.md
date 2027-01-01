@@ -145,6 +145,14 @@ clock is suitable for elapsed-time measurement because it is intended to move
 forward consistently without depending on the wall-clock date or time. The
 timer display will be updated in a later step.
 
+## Countdown update
+
+Starting a round now schedules `update_timer()` with `window.after(100, ...)`.
+The callback calculates elapsed time with the stored monotonic start time and
+updates the timer label to the remaining whole seconds. It schedules itself
+again until the displayed remaining time reaches zero. The callback does not
+freeze the window and is not used to end the round until the next step.
+
 ## Git workflow
 
 Git records snapshots of your project's changes. For each meaningful change,
