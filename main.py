@@ -1,4 +1,5 @@
 import random
+import time
 import tkinter as tk
 
 
@@ -26,6 +27,7 @@ def main():
 
     game_active = False
     score = 0
+    round_start_time = None
 
     status_row = tk.Frame(window)
     status_row.pack(pady=5)
@@ -37,12 +39,13 @@ def main():
     timer_label.pack(side="left", padx=20)
 
     def start_game():
-        nonlocal game_active, score
+        nonlocal game_active, score, round_start_time
         if game_active:
             return
 
         score = 0
         score_label.config(text="Score: 0")
+        round_start_time = time.monotonic()
         game_active = True
         status_label.config(text="Game started.")
 

@@ -138,6 +138,13 @@ asks the event loop to call a function again later. The game will compare
 elapsed time with the start time instead of subtracting one imagined second per
 callback, because callbacks can occasionally arrive late.
 
+## Round start time
+
+Starting a round now records `round_start_time` with `time.monotonic()`. This
+clock is suitable for elapsed-time measurement because it is intended to move
+forward consistently without depending on the wall-clock date or time. The
+timer display will be updated in a later step.
+
 ## Git workflow
 
 Git records snapshots of your project's changes. For each meaningful change,
